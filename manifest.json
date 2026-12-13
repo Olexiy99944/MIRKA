@@ -3,16 +3,14 @@
   "short_name": "MIRKA",
   "description": "Більше користі. Менше зайвих витрат.",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f7f7f0",
-  "theme_color": "#4ca37f",
+  "background_color": "#2a6850",
+  "theme_color": "#34826a",
   "lang": "uk",
   "icons": [
-    {
-      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234ca37f'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Georgia'>M</text></svg>",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

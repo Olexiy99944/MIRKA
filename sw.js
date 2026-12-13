@@ -1,5 +1,5 @@
-const CACHE_VERSION = 'mirka-v1';
-const APP_SHELL = ['./', './index.html', './manifest.json'];
+const CACHE_VERSION = 'mirka-v2';
+const APP_SHELL = ['./', './index.html', './manifest.json', './logo-mark.png', './logo-full.png', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(

@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f7f7f0"><meta name="description" content="MIRKA — більше користі, менше зайвих витрат">
+<meta name="theme-color" content="#34826a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MIRKA"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><meta name="description" content="MIRKA — більше користі, менше зайвих витрат">
 <link rel="manifest" href="manifest.json"><title>MIRKA</title>
 <style>
 :root{--bg:#f7f7f0;--card:#fffefa;--soft:#edf2e9;--ink:#29382f;--muted:#7c897e;--green:#78927a;--green2:#dce8d9;--line:#e4e9df;--shadow:0 12px 34px #314a3210;--r:23px}
@@ -100,6 +100,32 @@ body{padding:0}.app{max-width:1240px;display:grid;grid-template-columns:230px mi
 .plan-card.selected{background:#35443a}
 }
 
+
+/* ===== MIRKA v2: aurora bg, splash, logo, auth, desktop nav ===== */
+body{background:#eef3ee}.auth-wrap{background:transparent!important}
+.blobs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:none}
+.blobs i{position:absolute;border-radius:50%;filter:blur(58px);opacity:.62;will-change:transform;animation:orb 28s ease-in-out infinite alternate}
+.blobs i:nth-child(1){width:62vmax;height:62vmax;left:-20vmax;top:-24vmax;background:radial-gradient(circle,#74cfae 0,transparent 68%)}
+.blobs i:nth-child(2){width:56vmax;height:56vmax;right:-22vmax;top:8vh;background:radial-gradient(circle,#8db9ec 0,transparent 68%);animation-duration:34s;animation-delay:-9s}
+.blobs i:nth-child(3){width:48vmax;height:48vmax;left:10vw;bottom:-26vmax;background:radial-gradient(circle,#efd9a2 0,transparent 68%);animation-duration:30s;animation-delay:-4s}
+.blobs i:nth-child(4){width:36vmax;height:36vmax;right:8vw;bottom:-10vmax;background:radial-gradient(circle,#9fe0c8 0,transparent 68%);animation-duration:40s;animation-delay:-14s;opacity:.4}
+.blobs:after{content:'';position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes orb{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(9vmax,7vmax,0) scale(1.18)}}
+.splash{position:fixed;inset:0;z-index:300;display:none;place-items:center;background:radial-gradient(120% 90% at 20% 0%,#4aa583 0,#2f7a62 55%,#245c49 100%)}.splash.show{display:grid}.splash.out{opacity:0;transition:opacity .6s ease;pointer-events:none}
+.spl-in{position:relative;width:min(66vw,360px)}.spl-in img{display:block;width:100%;animation:splIn 1.3s cubic-bezier(.2,.8,.2,1) both}
+.spl-in:after{content:'';position:absolute;inset:0;-webkit-mask:url(logo-full.png) center/contain no-repeat;mask:url(logo-full.png) center/contain no-repeat;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%) 220% 0/260% 100% no-repeat;animation:splShine 1.5s 1s ease-in-out both}
+@keyframes splIn{from{opacity:0;transform:translateY(14px) scale(.88);filter:blur(14px)}60%{filter:blur(0)}to{opacity:1;transform:none;filter:none}}@keyframes splShine{to{background-position:-120% 0}}
+.logo{position:relative;overflow:hidden;background:linear-gradient(140deg,#3f9677,#2a6850)}.logo img{width:80%;height:80%;object-fit:contain;display:block}
+.logo:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 36%,rgba(255,255,255,.7) 50%,transparent 64%);transform:translateX(-130%)}
+.logo.play{animation:lpulse 1.6s ease}.logo.play:after{animation:lsh 1.3s .15s ease}@keyframes lpulse{30%{transform:scale(1.14) rotate(-3deg);box-shadow:0 0 0 8px #4ca37f33,0 8px 22px #4ca37f66}to{transform:none}}@keyframes lsh{to{transform:translateX(130%)}}
+.auth-logo{background:linear-gradient(140deg,#3f9677,#2a6850)}.auth-logo img{width:74%;height:74%;object-fit:contain}
+.tmp-note{display:inline-block;margin:-8px 0 16px;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;background:#4ca37f22;color:#3d7f64}
+.pw-hint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.6}.pw-hint .ok{color:#3d9a6c;font-weight:700}
+.auth-or{display:flex;align-items:center;gap:10px;margin:14px 0 4px;color:var(--muted);font-size:12px}.auth-or:before,.auth-or:after{content:'';flex:1;height:1px;background:var(--line)}
+.auth-btn.google{background:#fff;color:#2b2b2b;box-shadow:0 2px 8px #0002;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:650}
+@media(prefers-color-scheme:dark){body{background:#0b1511}.blobs i{opacity:.55}.blobs i:nth-child(1){background:radial-gradient(circle,#1f8a69 0,transparent 68%)}.blobs i:nth-child(2){background:radial-gradient(circle,#2a5f9a 0,transparent 68%)}.blobs i:nth-child(3){background:radial-gradient(circle,#8a6d2c 0,transparent 68%);opacity:.38}.blobs i:nth-child(4){background:radial-gradient(circle,#2e9c84 0,transparent 68%);opacity:.35}
+.auth-btn.secondary{background:rgba(255,255,255,.12);color:#eaf6ee;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.32)}.auth-btn.ghost{color:#c4e6d3}.auth-card .field label{color:#cfe4d6}.auth-input::placeholder,.otp-row input::placeholder{color:#93a99b}.auth-links{color:#aebfb4}.auth-links button{color:#8fd0f0}.tmp-note{background:#8ff0d422;color:#9ee6cc}.promo-row .auth-btn.secondary{min-width:58px}.mini{background:rgba(255,255,255,.13);color:#dcece1}.mini.locked{background:#3c5a46;color:#e6f5ea}}
+@media(min-width:900px){.glow{display:block!important;top:0}.tab.active{background:none!important;color:#fff;font-weight:600}.tab:not(.active):hover{background:#ffffff12!important}.tab.active svg{filter:drop-shadow(0 0 5px #8ff0d4aa)}}
 </style></head>
 <body>
 
@@ -107,38 +133,38 @@ body{padding:0}.app{max-width:1240px;display:grid;grid-template-columns:230px mi
   <div class="auth-card">
     <!-- Welcome -->
     <div class="auth-screen active" id="authWelcome">
-      <div class="auth-logo">M</div>
+      <div class="auth-logo"><img src="logo-mark.png" alt="" onerror="this.parentNode.textContent=\'M\'"></div>
       <h1>MIRKA</h1>
-      <p class="sub">Більше користі.<br>Менше зайвих витрат.</p>
+      <p class="sub">Більше користі.<br>Менше зайвих витрат.</p><p class="tmp-note">Тимчасовий вхід · демо-версія</p>
       <button class="auth-btn" onclick="authShow('register')">Створити акаунт</button>
       <button class="auth-btn secondary" onclick="authShow('login')">Увійти</button>
     </div>
 
     <!-- Register -->
     <div class="auth-screen" id="authRegister">
-      <div class="auth-logo" style="width:56px;height:56px;font-size:30px;border-radius:16px">M</div>
+      <div class="auth-logo" style="width:56px;height:56px;font-size:30px;border-radius:16px"><img src="logo-mark.png" alt="" onerror="this.parentNode.textContent=\'M\'"></div>
       <h1>Реєстрація</h1>
       <p class="sub">Створи акаунт, щоб зберігати меню і підписку</p>
       <div class="field"><label>Email</label><input class="auth-input" id="regEmail" type="email" placeholder="you@email.com" autocomplete="email"></div>
-      <div class="field"><label>Пароль</label><input class="auth-input" id="regPass" type="password" placeholder="Мінімум 6 символів" autocomplete="new-password"></div>
-      <button class="auth-btn" onclick="authRegister()">Продовжити</button>
+      <div class="field"><label>Пароль</label><input class="auth-input" id="regPass" type="password" placeholder="Мінімум 8 символів" autocomplete="new-password" oninput="pwHint()"><div class="pw-hint" id="pwHint"></div></div>
+      <button class="auth-btn" onclick="authRegister()">Продовжити</button><div class="auth-or"><span>або</span></div><button class="auth-btn google" onclick="authGoogle()"><svg viewBox="0 0 48 48" width="20" height="20"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg> Продовжити з Google</button>
       <div class="auth-links">Вже є акаунт? <button onclick="authShow('login')">Увійти</button></div>
     </div>
 
     <!-- Login -->
     <div class="auth-screen" id="authLogin">
-      <div class="auth-logo" style="width:56px;height:56px;font-size:30px;border-radius:16px">M</div>
+      <div class="auth-logo" style="width:56px;height:56px;font-size:30px;border-radius:16px"><img src="logo-mark.png" alt="" onerror="this.parentNode.textContent=\'M\'"></div>
       <h1>Вхід</h1>
       <p class="sub">Раді бачити знову</p>
       <div class="field"><label>Email</label><input class="auth-input" id="loginEmail" type="email" placeholder="you@email.com" autocomplete="email"></div>
       <div class="field"><label>Пароль</label><input class="auth-input" id="loginPass" type="password" placeholder="••••••••" autocomplete="current-password"></div>
-      <button class="auth-btn" onclick="authLogin()">Увійти</button>
+      <button class="auth-btn" onclick="authLogin()">Увійти</button><div class="auth-or"><span>або</span></div><button class="auth-btn google" onclick="authGoogle()"><svg viewBox="0 0 48 48" width="20" height="20"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg> Продовжити з Google</button>
       <div class="auth-links">Немає акаунта? <button onclick="authShow('register')">Створити</button></div>
     </div>
 
     <!-- OTP -->
     <div class="auth-screen" id="authOtp">
-      <div class="auth-logo" style="width:56px;height:56px;font-size:30px;border-radius:16px">M</div>
+      <div class="auth-logo" style="width:56px;height:56px;font-size:30px;border-radius:16px"><img src="logo-mark.png" alt="" onerror="this.parentNode.textContent=\'M\'"></div>
       <h1>Перевір email</h1>
       <p class="sub">Ми надіслали 4-значний код на<br><b id="otpEmail"></b><br><span style="font-size:12px;opacity:.7">(поки можна ввести будь-який код)</span></p>
       <div class="otp-row">
@@ -188,7 +214,7 @@ body{padding:0}.app{max-width:1240px;display:grid;grid-template-columns:230px mi
 
     <!-- Plans -->
     <div class="auth-screen" id="authPlans">
-      <div class="auth-logo" style="width:56px;height:56px;font-size:30px;border-radius:16px">M</div>
+      <div class="auth-logo" style="width:56px;height:56px;font-size:30px;border-radius:16px"><img src="logo-mark.png" alt="" onerror="this.parentNode.textContent=\'M\'"></div>
       <h1>Обери план</h1>
       <p class="sub">Можна змінити пізніше в профілі</p>
       <div class="plan-cards">
@@ -215,9 +241,9 @@ body{padding:0}.app{max-width:1240px;display:grid;grid-template-columns:230px mi
     </div>
   </div>
 </div>
-<div class="toast" id="toast"></div>
-<div class="blobs"><span>🥑</span><span>🍅</span><span>🍳</span><span>🥕</span></div><div class="app" id="mainApp" style="display:none">
-<header class="top"><div class="brand"><div class="logo">M</div><div class="brandname">MIRKA<small>більше користі · менше витрат</small></div></div><button class="circle" onclick="navigate('profile')">M</button></header>
+<div class="splash" id="splash"><div class="spl-in"><img src="logo-full.png" alt="MIRKA"></div></div><div class="toast" id="toast"></div>
+<div class="blobs"><i></i><i></i><i></i><i></i></div><div class="app" id="mainApp" style="display:none">
+<header class="top"><div class="brand"><div class="logo" id="hlogo"><img src="logo-mark.png" alt="" onerror="this.parentNode.textContent='M'"></div><div class="brandname">MIRKA<small>більше користі · менше витрат</small></div></div><button class="circle" onclick="navigate('profile')">M</button></header>
 <main>
 <section class="page active" id="plan">
 <div class="head2"><h1 class="h1">Створи меню</h1><p class="sub">Чотири параметри — і готово. Решту ховає «Фільтри».</p></div>
@@ -297,11 +323,11 @@ function authRegister(){
   const email = (document.getElementById('regEmail').value||'').trim().toLowerCase();
   const pass = document.getElementById('regPass').value||'';
   if(!email || !email.includes('@')) return toast('Вкажи коректний email');
-  if(pass.length < 6) return toast('Пароль мінімум 6 символів');
+  const pe=pwErrors(pass);if(pe.length)return toast('Пароль: '+pe.join(', '));
   auth.email = email;
   document.getElementById('otpEmail').textContent = email;
   authShow('otp');
-  toast('Код надіслано (поки будь-який 4-значний)');
+  toast('Вхід тимчасовий: демо-версія. Справжня перевірка коду буде пізніше');
 }
 
 function authLogin(){
@@ -383,7 +409,7 @@ function confirmPlan(force){
   toast(auth.plan === 'lifetime' ? 'Вітаємо в MIRKA · Lifetime' : 'Вітаємо в MIRKA');
 }
 
-function enterApp(){
+function enterApp(){splash();
   const wrap = document.getElementById('authWrap');
   const app = document.getElementById('mainApp');
   if(wrap) wrap.classList.add('hidden');
@@ -519,15 +545,15 @@ PM.forEach(([m,mq,ml])=>GD.forEach(([g,gq,gl,cat])=>mk(`${ml} ${gl}`,cat,40,'П�
 GEN.forEach(r=>recipes.push({id:recipes.length,...r}));
 const EMO=r=>/суп|борщ/i.test(r.name)?'🍲':/каша|вівсян/i.test(r.name)?'🥣':/салат/i.test(r.name)?'🥗':/омлет|яєчн/i.test(r.name)?'🍳':/паста|макарон/i.test(r.name)?'🍝':/сирник|запіканк|вареник/i.test(r.name)?'🥞':/плов/i.test(r.name)?'🍛':/яблук|банан/i.test(r.name)?'🍎':{'Сніданок':'🥞','Обід':'🍛','Вечеря':'🍽','Перекус':'🥪'}[r.category];
 function phFor(r){let h=(r.id*47)%360;return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 70"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h},60%,84%)"/><stop offset="1" stop-color="hsl(${(h+50)%360},62%,72%)"/></linearGradient></defs><rect width="100" height="70" fill="url(#g)"/><circle cx="50" cy="38" r="26" fill="#fff" opacity=".55"/><text x="50" y="49" font-size="30" text-anchor="middle">${EMO(r)}</text></svg>`)}
-recipes.forEach(r=>{if(!r.img)r.img=phFor(r)});
+recipes.forEach(r=>{if(!r.img)r.img=phFor(r);r.batch=/^крем/i.test(r.name)?2:/борщ|суп/i.test(r.name)?3:/плов|тушкован|запіканк/i.test(r.name)?2:1});
 const ALG={'Молоко':'молок|молоч|сир|йогурт|смета','Глютен':'борош|паст|вівс|кускус|манк|хліб|тост|млинц|макарон|булгур|перлов|глютен','Яйця':'яйц|яєц|омлет','Риба':'риб|тун|хек|скумбр','Горіхи':'горіх|арахіс','Арахіс':'арахіс','Соя':'соя|соєв'};
 const txt=r=>(r.name+' '+r.tags.join(' ')+' '+r.ingredients.join(' ')).toLowerCase();
 function prefs(){return {diet:selected('diet'),time:selected('time'),equipment:state.equipment,outage:$('#outage').checked,allergens:[...state.allergens,...state.customAllergens],avoid:state.avoid}}
 function allowed(r,p){let tx=txt(r);if(p.allergens.some(a=>new RegExp(ALG[a]||a.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i').test(tx)))return false;if(/Духовка/.test(r.equipment)&&!p.equipment.includes('Духовка'))return false;if(p.outage&&/Духовка/.test(r.equipment)&&!p.equipment.includes('Генератор'))return false;if(p.avoid.some(a=>{let m={"М'ясо":'м.яс|кур|свинин|ялович|фарш|стегн','Риба та морепродукти':'риб|тунц|тунец|хек|скумбр|морепродукт','Бобові':'квасол|сочев|горох','Цитрусові':'лимон|апельсин','Молочне':'сир|молок|йогурт','Гриби':'гриб','Свинина':'свинин'}[a]||a.toLowerCase();return new RegExp(m,'i').test(txt(r))}))return false;if(p.diet==='Вегетаріанське'&&/кур|м.яс|свинин|ялович|фарш|стегн|скумбр|хек|тун|риб/i.test(txt(r)))return false;if(p.diet==="Без м'яса"&&/кур|м.яс|свинин|ялович|фарш|стегн/i.test(txt(r)))return false;if(p.diet==='Без риби'&&/риб|тун|хек|скумбр/i.test(txt(r)))return false;if(p.time==='До 20 хв'&&r.time>20||p.time==='До 40 хв'&&r.time>40||p.time==='До 60 хв'&&r.time>60)return false;if(p.outage&&!/Без термообробки|Без готування|Чайник/i.test(r.equipment)&&!p.equipment.includes('Газова плитка'))return false;return true}
-function pickPlan(p,days,meals,rep2,people){let cats=meals==2?['Обід','Вечеря']:['Сніданок','Обід','Вечеря','Перекус'],cand=recipes.filter(r=>allowed(r,p)),cnt={},plan=[];
-for(let d=0;d<days;d++){if(rep2&&d%2){plan.push(plan[d-1].map(x=>({id:x.id,locked:false})));continue}let arr=[];
-for(let m=0;m<meals;m++){let o=cand.filter(r=>r.category===cats[m]&&!arr.some(a=>a.id===r.id));if(!o.length)o=cand.filter(r=>!arr.some(a=>a.id===r.id));if(!o.length)continue;
-o.forEach(r=>r._s=(cnt[r.id]||0)*2+Math.random()*2+r.price*.01);o.sort((a,b)=>a._s-b._s);cnt[o[0].id]=(cnt[o[0].id]||0)+1;arr.push({id:o[0].id,locked:false})}plan.push(arr)}return plan}
+function pickPlan(p,days,meals,rep2,people){let cats=meals==2?['Обід','Вечеря']:['Сніданок','Обід','Вечеря','Перекус'],cand=recipes.filter(r=>allowed(r,p)),cnt={},plan=Array.from({length:days},()=>Array(meals).fill(null));
+for(let d=0;d<days;d++)for(let m=0;m<meals;m++){if(plan[d][m])continue;let o=cand.filter(r=>r.category===cats[m]&&!plan[d].some(a=>a&&a.id===r.id));if(!o.length)o=cand.filter(r=>!plan[d].some(a=>a&&a.id===r.id));if(!o.length)continue;
+o.forEach(r=>r._s=(cnt[r.id]||0)*2+Math.random()*2+r.price*.01);o.sort((a,b)=>a._s-b._s);let r=o[0];cnt[r.id]=(cnt[r.id]||0)+1;let b=Math.min(Math.max(r.batch||1,rep2?2:1),days-d);plan[d][m]={id:r.id,locked:false};for(let k=1;k<b;k++)if(!plan[d+k][m]&&!plan[d+k].some(a=>a&&a.id===r.id))plan[d+k][m]={id:r.id,locked:false,left:true,from:d}}
+return plan.map(a=>a.filter(Boolean))}
 function generate(){applyStore();let p=prefs(),days=+$('#daysN').value,meals=+$('#mealsN').value,people=+$('#peopleN').value,budget=+$('#budgetN').value,rep2=selected('repeat')==='Готувати на 2 дні';if(!recipes.some(r=>allowed(r,p))){toast('Немає рецептів за такими обмеженнями');return}
 let best=null,bc=1e9;for(let t=0;t<30;t++){let pl=pickPlan(p,days,meals,rep2,people),c=pl.flat().reduce((a,x)=>a+recipes[x.id].price*people,0);if(c<bc){bc=c;best=pl}if(c<=budget){best=pl;bc=c;break}}
 state.plan={days:best,budget,people,meals,estimated:bc,approved:false,settings:p};save();renderPlan();if(bc>budget)toast('Орієнтовно '+money(bc)+' — більше за бюджет');openPick()}
@@ -552,7 +578,7 @@ function toggleBought(i){let x=state.shopping[i],on=!x.bought,pk=PACK[x.name];x.
 function goCook(){recPage=1;recipesDirty=true;$$('#recipeFilters .chip').forEach(x=>x.classList.toggle('on',x.dataset.filter==='plan'));navigate('recipes')}
 function renderToday(){let el=$('#todayCard');if(!el)return;let pl=state.plan;if(!pl||!pl.approved){el.innerHTML='<h3 style="margin:0 0 6px">Сьогодні за планом</h3><p class="muted">Затверди меню, і тут з’являться заплановані калорії.</p>';return}
 let di=Math.min(pl.days.length-1,Math.max(0,Math.floor((Date.now()-(pl.start||Date.now()))/864e5))),ms=pl.days[di].map(x=>recipes[x.id]),k=ms.reduce((a,r)=>a+r.kcal,0),goal=state.macros?.k||2000,pct=Math.min(100,Math.round(k/goal*100)),t=f=>ms.reduce((a,r)=>a+r[f],0);
-el.innerHTML=`<div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Сьогодні за планом</h3><div class="muted">День ${di+1} з ${pl.days.length}</div><div style="font-size:34px;font-weight:800"><span data-n="${k}">${k}</span><span class="unit"> ккал на людину</span></div><div class="muted">норма ${goal} ккал</div></div><div class="ring" data-ring="${pct}" style="--p:0"><b data-n="${pct}" data-suf="%">${pct}%</b></div></div><div class="macro"><div><b><span data-n="${t('p')}">${t('p')}</span> г</b>Білки</div><div><b><span data-n="${t('f')}">${t('f')}</span> г</b>Жири</div><div><b><span data-n="${t('c')}">${t('c')}</span> г</b>Вуглеводи</div><div><b>${ms.length}</b>Страви</div></div>`;animateIn(el)}
+el.innerHTML=`<div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Сьогодні за планом</h3><div class="muted">День ${di+1} з ${pl.days.length}</div><div style="font-size:34px;font-weight:800"><span data-n="${k}">${k}</span><span class="unit"> ккал на людину</span></div><div class="muted">норма ${goal} ккал${pl.people>1?' · на '+pl.people+' ос.: '+k*pl.people+' ккал':''}</div></div><div class="ring" data-ring="${pct}" style="--p:0"><b data-n="${pct}" data-suf="%">${pct}%</b></div></div><div class="macro"><div><b><span data-n="${t('p')}">${t('p')}</span> г</b>Білки</div><div><b><span data-n="${t('f')}">${t('f')}</span> г</b>Жири</div><div><b><span data-n="${t('c')}">${t('c')}</span> г</b>Вуглеводи</div><div><b>${ms.length}</b>Страви</div></div>`;animateIn(el)}
 function editPrice(i,v){state.shopping[i].price=Math.max(0,+v||0);save();renderShopping()}
 $('#shareList').onclick=async()=>{let text='Список покупок MIRKA\n'+(state.shopping||[]).filter(x=>!x.bought&&!x.owned).map(x=>`• ${x.name} — ${x.qty}`).join('\n');try{if(navigator.share)await navigator.share({title:'Список покупок',text});else{await navigator.clipboard.writeText(text);toast('Список скопійовано')}}catch(e){toast('Не вдалося відкрити меню поширення')}};
 function renderPantry(){let a=state.pantry||[];$('#pantryCount').textContent=a.length+' продуктів';$('#pantryList').innerHTML=a.map((x,i)=>`<div class="item"><span class="itemname">${label(x.name)}<small class="qty"> · ${fq(x.qty)}</small><small class="muted" style="display:block"><label><input type="checkbox" ${x.use?'checked':''} onchange="pantryUse(${i},this.checked)"> Використати в плані</label></small></span><button class="mini" onclick="removePantry(${i})">Видалити</button></div>`).join('')||'<p class="muted">Комора поки порожня.</p>';let eq=['Газова плитка','Електроплита','Духовка','Мультиварка','Мікрохвильовка','Електрочайник','Повербанк','Генератор'];$('#pantryEquipment').innerHTML=eq.map(x=>`<button class="chip ${state.equipment.includes(x)?'on':''}" onclick="toggleEquipment('${x}')">${x}</button>`).join('')}
@@ -567,7 +593,7 @@ $('#recipeInfo').textContent=a.length?`${(recPage-1)*per+1}–${Math.min(a.lengt
 let h='';if(pages>1){h=`<button class="chip" ${recPage<2?'disabled':''} data-pg="${recPage-1}">‹</button>`;let prev=0;for(let n=1;n<=pages;n++){if(!(n===1||n===pages||Math.abs(n-recPage)<=1))continue;if(n-prev>1)h+='<span class="muted">…</span>';h+=`<button class="chip ${n===recPage?'on':''}" data-pg="${n}">${n}</button>`;prev=n}h+=`<button class="chip" ${recPage>=pages?'disabled':''} data-pg="${recPage+1}">›</button>`}
 $('#recipePager').innerHTML=h;recipesRendered=true;recipesDirty=false}
 $('#recipeSearch').oninput=()=>{recPage=1;recipesDirty=true;clearTimeout(recipeSearchTimer);recipeSearchTimer=setTimeout(()=>{if($('#recipes').classList.contains('active'))renderRecipes()},120)};$('#recipePer').onclick=e=>{let p=+e.target.dataset.per;if(!p)return;state.recPer=p;recPage=1;recipesDirty=true;save();renderRecipes()};$('#recipePager').onclick=e=>{let b=e.target.closest('[data-pg]');if(!b||b.disabled)return;recPage=+b.dataset.pg;renderRecipes();$('#recipeSearch').scrollIntoView({behavior:'smooth',block:'start'})};$('#recipeFilters').onclick=e=>{if(!e.target.dataset.filter)return;$$('#recipeFilters .chip').forEach(x=>x.classList.toggle('on',x===e.target));recPage=1;recipesDirty=true;renderRecipes()}
-function showRecipe(id){let r=recipes[id],fav=state.favorites.includes(id);navigate('recipeDetail');$('#recipeDetailBody').innerHTML=`<img class="recipehero" src="${r.img}" onerror="this.onerror=null;this.src=PH"><div class="eyebrow" style="margin-top:15px">${r.category}</div><h1 class="h1">${r.name}</h1><div class="row muted"><span>${r.time} хв</span><span>•</span><span>${r.price} ₴ / порція</span><span>•</span><span>${r.kcal} ккал</span></div><div class="macro"><div><b>${r.kcal}</b>Ккал</div><div><b>${r.p} г</b>Білки</div><div><b>${r.f} г</b>Жири</div><div><b>${r.c} г</b>Вуглеводи</div></div><div class="panel"><div class="row" style="justify-content:space-between"><h3>Інгредієнти</h3><div class="row"><button class="mini" onclick="changeServings(-1)">−</button><b id="servings">${state.plan?.people||1}</b><button class="mini" onclick="changeServings(1)">+</button><span class="muted">порц.</span></div></div><div id="ingredients">${r.ingredients.map(x=>`<div class="item">${x}</div>`).join('')}</div></div><div class="panel"><h3>Приготування</h3>${r.steps.map((s,i)=>`<div class="step"><b>Крок ${i+1}.</b> ${s}<button class="mini" onclick="startTimer(3)">Таймер 3 хв</button></div>`).join('')}</div><div class="grid2"><button class="btn secondary" onclick="toggleFavorite(${id})">${fav?'♥ У вподобаних':'♡ У вподобані'}</button><button class="btn secondary" onclick="cookMode(${id})">Режим готування</button></div><button class="btn primary" style="margin-top:9px" onclick="cookDone(${id})">✓ Приготовано — списати з комори</button><button class="btn danger" style="width:100%;margin-top:9px" onclick="hideRecipe(${id})">Не показувати більше</button>`;window.currentRecipe=id;window.currentServings=state.plan?.people||1;changeServings(0)}
+function showRecipe(id){let r=recipes[id],fav=state.favorites.includes(id);navigate('recipeDetail');$('#recipeDetailBody').innerHTML=`<img class="recipehero" src="${r.img}" onerror="this.onerror=null;this.src=PH"><div class="eyebrow" style="margin-top:15px">${r.category}</div><h1 class="h1">${r.name}</h1><div class="row muted"><span>${r.time} хв</span><span>•</span><span>${r.price} ₴ / порція</span><span>•</span><span>${r.kcal} ккал</span></div><div class="macro"><div><b>${r.kcal}</b>Ккал</div><div><b>${r.p} г</b>Білки</div><div><b>${r.f} г</b>Жири</div><div><b>${r.c} г</b>Вуглеводи</div></div><div class="panel"><div class="row" style="justify-content:space-between"><h3>Інгредієнти</h3><div class="row"><button class="mini" onclick="changeServings(-1)">−</button><b id="servings">${defServ(r.id)}</b><button class="mini" onclick="changeServings(1)">+</button><span class="muted">порц.</span></div></div><div id="ingredients">${r.ingredients.map(x=>`<div class="item">${x}</div>`).join('')}</div></div><div class="panel"><h3>Приготування</h3>${r.steps.map((s,i)=>`<div class="step"><b>Крок ${i+1}.</b> ${s}<button class="mini" onclick="startTimer(3)">Таймер 3 хв</button></div>`).join('')}</div><div class="grid2"><button class="btn secondary" onclick="toggleFavorite(${id})">${fav?'♥ У вподобаних':'♡ У вподобані'}</button><button class="btn secondary" onclick="cookMode(${id})">Режим готування</button></div><button class="btn primary" style="margin-top:9px" onclick="cookDone(${id})">✓ Приготовано — списати з комори</button><button class="btn danger" style="width:100%;margin-top:9px" onclick="hideRecipe(${id})">Не показувати більше</button>`;window.currentRecipe=id;window.currentServings=defServ(id);changeServings(0)}
 function changeServings(d){window.currentServings=Math.max(1,Math.min(12,window.currentServings+d));$('#servings').textContent=window.currentServings;let r=recipes[window.currentRecipe];$('#ingredients').innerHTML=r.ingredients.map(x=>{let i=parseIng(x);return `<div class="item">${i.q?i.name+' '+Math.round(i.q*window.currentServings*10)/10+' '+i.u:x}</div>`}).join('')}
 function toggleFavorite(id){state.favorites=state.favorites.includes(id)?state.favorites.filter(x=>x!==id):[...state.favorites,id];recipesDirty=true;save();showRecipe(id)}
 function hideRecipe(id){state.hidden.push(id);recipesDirty=true;save();navigate('recipes');toast('Страву приховано з майбутніх планів')}
@@ -616,8 +642,25 @@ openModal(`<h2>Списати з комори</h2><p>${r.name} · ${sv} порц
 function cookApply(id,sv){let c=cookCalc(recipes[id],sv),n=0;c.forEach(x=>x.items.forEach(([e,q,t])=>{let rest=Math.round((q-t)*100)/100,o=parseIng(e.name+' '+e.qty);if(t>0)n++;e.qty=rest+' '+o.u;e._z=rest<=0}));state.pantry=state.pantry.filter(e=>!e._z);state.pantry.forEach(e=>delete e._z);(state.cooked=state.cooked||[]).push({id,sv,t:Date.now()});save();closeModal();renderPantry();toast(n?'Списано з комори: '+n+' позицій':'У коморі нічого не списано')}
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function animateIn(root){root.querySelectorAll('[data-n]').forEach(el=>{if(RM)return;let to=+el.dataset.n,suf=el.dataset.suf||'',t0=performance.now();const f=now=>{let p=Math.min(1,(now-t0)/900),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e)+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});root.querySelectorAll('[data-ring]').forEach(el=>{let to=+el.dataset.ring;if(RM)return el.style.setProperty('--p',to);let t0=performance.now();const f=now=>{let p=Math.min(1,(now-t0)/1100),e=1-Math.pow(1-p,3);el.style.setProperty('--p',to*e);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+function defServ(id){return (state.plan?.people||1)*Math.max(1,(state.plan?.days||[]).flat().filter(x=>x&&x.id===id).length)}
+function splash(){let s=document.getElementById('splash');if(!s)return;s.classList.remove('out');s.classList.add('show');window._pr=window._pr||new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r));Promise.all([window._pr,new Promise(r=>setTimeout(r,2600))]).then(()=>{s.classList.add('out');setTimeout(()=>{s.classList.remove('show','out');playLogo();logoLoop()},650)})}
+function playLogo(){let l=document.getElementById('hlogo');if(!l)return;l.classList.remove('play');void l.offsetWidth;l.classList.add('play');setTimeout(()=>l.classList.remove('play'),1800)}
+function logoLoop(){clearTimeout(window._lt);window._lt=setTimeout(()=>{playLogo();logoLoop()},10000+Math.random()*5000)}
+const LET='A-Za-zА-Яа-яІіЇїЄєҐґ';
+function pwChecks(p){return[['8+ символів',p.length>=8],['літера',new RegExp('['+LET+']').test(p)],['цифра',/\d/.test(p)],['спецсимвол (!@#$%…)',new RegExp('[^'+LET+'0-9\\s]').test(p)]]}
+function pwErrors(p){return pwChecks(p).filter(c=>!c[1]).map(c=>c[0])}
+function pwHint(){let p=document.getElementById('regPass').value;document.getElementById('pwHint').innerHTML=pwChecks(p).map(([t,ok])=>`<span class="${ok?'ok':''}">${ok?'✓':'○'} ${t}</span>`).join(' · ')}
+const GOOGLE_CLIENT_ID='';
+function authGoogle(){if(!GOOGLE_CLIENT_ID)return toast('Google-вхід запрацює, коли додати Client ID (див. інструкцію)');const go=()=>{google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:gCb});google.accounts.id.prompt()};if(window.google&&google.accounts)go();else{const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.onload=go;sc.onerror=()=>toast('Не вдалося завантажити Google');document.head.appendChild(sc)}}
+function gCb(r){try{const p=JSON.parse(decodeURIComponent(escape(atob(r.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))));auth.email=p.email||'';auth.name=p.name||'';auth.google=true;saveAuth();authShow('success')}catch(e){toast('Не вдалося увійти через Google')}}
+function gDrawV(cy){let n=$('.tabs'),W=n.clientWidth,H=n.clientHeight,g=$('#glow'),gr=$('#gg'),t=$$('.tab')[gAct()],r=18,xl=2,xr=W-8,hh=(t?t.offsetHeight:48)/2+4,ya=Math.max(r+3,cy-hh),yb=Math.min(H-r-3,cy+hh),L=64,Rp=30,P=x=>x.toFixed(1),y0=ya-L,y1=yb+L,d;
+g.setAttribute('width',W);g.setAttribute('height',H);
+d=(ya-r>Rp+6)?`M${P(xl)} ${P(Math.max(y0,Rp))}L${P(xl)} ${P(ya-r)}Q${P(xl)} ${P(ya)} ${P(xl+r)} ${P(ya)}`:`M${P(xl+r)} ${P(ya)}`;
+d+=`L${P(xr-r)} ${P(ya)}Q${P(xr)} ${P(ya)} ${P(xr)} ${P(ya+r)}L${P(xr)} ${P(yb-r)}Q${P(xr)} ${P(yb)} ${P(xr-r)} ${P(yb)}L${P(xl+r)} ${P(yb)}`;
+if(yb+r<H-Rp-6)d+=`Q${P(xl)} ${P(yb)} ${P(xl)} ${P(yb+r)}L${P(xl)} ${P(Math.min(y1,H-Rp))}`;
+gr.setAttribute('x1',0);gr.setAttribute('x2',0);gr.setAttribute('y1',y0);gr.setAttribute('y2',y1);let q=48/(y1-y0);$('#g1').setAttribute('offset',q);$('#g2').setAttribute('offset',1-q);$('#glowp').setAttribute('d',d)}
 let gx=null,gt=0;
-function gDraw(cx){let n=$('.tabs'),W=n.clientWidth,H=n.clientHeight,O=20,g=$('#glow'),R=Math.min(34,(H+3)/2),x0=-.75,x1=W+.75,yT=O-.75,yB=O+H+.75,f=(cx-62<x0+R||cx+62>x1-R)?52:62,fl=15,T=yT-1,L=56,P=x=>x.toFixed(1),eL=cx-f<x0+R,eR=cx+f>x1-R,xs,xe,d,
+function gDraw(cx){if(innerWidth>=900)return gDrawV(cx);{let q=$('#gg');q.setAttribute('y1',0);q.setAttribute('y2',0)}let n=$('.tabs'),W=n.clientWidth,H=n.clientHeight,O=20,g=$('#glow'),R=Math.min(34,(H+3)/2),x0=-.75,x1=W+.75,yT=O-.75,yB=O+H+.75,f=(cx-62<x0+R||cx+62>x1-R)?52:62,fl=15,T=yT-1,L=56,P=x=>x.toFixed(1),eL=cx-f<x0+R,eR=cx+f>x1-R,xs,xe,d,
 hill=(a,b)=>{let t='';for(let i=0;i<=60;i++){let x=a+(b-a)*i/60,u=Math.min(1,Math.max(0,(Math.abs(x-cx)-fl)/(f-fl))),y=yB-(yB-T)*.5*(1+Math.cos(Math.PI*u));t+=`L${P(x)} ${P(y)}`}return t};
 g.setAttribute('width',W);g.setAttribute('height',H+O);
 if(eL){xs=x0;d=`M${P(x0)} ${P(yT+R)}A${R} ${R} 0 0 1 ${P(x0+R)} ${P(yT)}L${P(cx)} ${P(T)}`+hill(cx,cx+f)}
@@ -626,21 +669,24 @@ if(eR){xe=x1;d+=`L${P(x1-R)} ${P(yT)}A${R} ${R} 0 0 1 ${P(x1)} ${P(yT+R)}`}
 else{xe=Math.min(x1-R,cx+f+L);d+=`L${P(xe)} ${P(yB)}`}
 let p1=Math.max(xs+1,Math.min(xs+(eL?40:44),cx-f+4)),p2=Math.min(xe-1,Math.max(xe-(eR?40:44),cx+f-4)),gr=$('#gg');gr.setAttribute('x1',xs);gr.setAttribute('x2',xe);$('#g1').setAttribute('offset',(p1-xs)/(xe-xs));$('#g2').setAttribute('offset',(p2-xs)/(xe-xs));
 $('#glowp').setAttribute('d',d)}
-function glowTo(i,instant){let t=$$('.tab')[i];if(!t||innerWidth>=900)return;let cx=t.offsetLeft+t.offsetWidth/2;if(instant||gx===null||RM){gx=cx;gDraw(cx);return}cancelAnimationFrame(gt);let from=gx,t0=performance.now();const f=now=>{let p=Math.min(1,(now-t0)/560),e=1+2.2*Math.pow(p-1,3)+1.2*Math.pow(p-1,2);gx=from+(cx-from)*e;gDraw(gx);if(p<1)gt=requestAnimationFrame(f);else{gx=cx;gDraw(cx)}};gt=requestAnimationFrame(f)}
+function glowTo(i,instant){let t=$$('.tab')[i];if(!t)return;let cx=innerWidth>=900?t.offsetTop+t.offsetHeight/2:t.offsetLeft+t.offsetWidth/2;if(instant||gx===null||RM){gx=cx;gDraw(cx);return}cancelAnimationFrame(gt);let from=gx,t0=performance.now();const f=now=>{let p=Math.min(1,(now-t0)/560),e=1+2.2*Math.pow(p-1,3)+1.2*Math.pow(p-1,2);gx=from+(cx-from)*e;gDraw(gx);if(p<1)gt=requestAnimationFrame(f);else{gx=cx;gDraw(cx)}};gt=requestAnimationFrame(f)}
 const gAct=()=>Math.max(0,$$('.tab').findIndex(x=>x.classList.contains('active')));
 addEventListener('resize',()=>glowTo(gAct(),true));addEventListener('load',()=>glowTo(gAct(),true));
 function init(){glowTo(gAct(),true);fc();renderToday();if(state.store)$('#store').value=state.store;applyStore();renderPlan();renderShopping();renderPantry();renderMacro();renderCustomAllergens();if(state.allergens.length)$$('#allergens .chip').forEach(x=>x.classList.toggle('on',state.allergens.includes(x.textContent)));if(state.avoid.length)$$('#avoid .chip').forEach(x=>x.classList.toggle('on',state.avoid.includes(x.textContent)));if(state.equipment.length)$$('#equipment .chip').forEach(x=>x.classList.toggle('on',state.equipment.includes(x.textContent)))}
 let pk=null;
-function pSteps(){let a=[];state.plan.days.forEach((d,i)=>{d.forEach((_,j)=>a.push([i,j]));a.push([i,-1])});return a}
+function pSteps(){let a=[];state.plan.days.forEach((d,i)=>{d.forEach((x,j)=>{if(!x.left)a.push([i,j])});a.push([i,-1])});return a}
 function openPick(){pk={n:0};pickRender()}
 function closePick(){pk=null;$('#pick').classList.remove('show');renderPlan();save()}
 function pickBack(){if(pk.n>0){pk.n--;pickRender()}else closePick()}
 function pickKeep(){let st=pSteps();if(pk.n>=st.length-1){closePick();approvePlan();return}pk.n++;pickRender()}
-function pickOther(d,j){let day=state.plan.days[d],cur=day[j],cat=recipes[cur.id].category,o=recipes.filter(r=>allowed(r,state.plan.settings)&&r.category===cat&&r.id!==cur.id&&!day.some(y=>y.id===r.id));if(!o.length)return pickRender(toast('Інших підходящих страв немає'));cur.id=o[Math.floor(Math.random()*o.length)].id;save();pickRender()}
+function setSlot(d,j,id){let pl=state.plan.days,r=recipes[id];for(let k=d+1;k<pl.length;k++){let x=pl[k][j];if(x&&x.left&&x.from===d)pl[k][j]=null;else break}
+pl[d][j]={id,locked:false};let b=Math.min(r.batch||1,pl.length-d);for(let k=1;k<b;k++)if(!pl[d+k][j]&&!pl[d+k].some(a=>a&&a.id===id))pl[d+k][j]={id,locked:false,left:true,from:d};
+for(let k=d+1;k<pl.length&&!pl[k][j];k++){let cat=r.category,o=recipes.filter(q=>allowed(q,state.plan.settings)&&q.category===cat&&!pl[k].some(a=>a&&a.id===q.id)&&q.id!==id);if(!o.length)o=recipes.filter(q=>allowed(q,state.plan.settings)&&!pl[k].some(a=>a&&a.id===q.id));if(!o.length){pl[k][j]={id,locked:false};continue}setSlot(k,j,o[Math.floor(Math.random()*o.length)].id)}}
+function pickOther(d,j){let day=state.plan.days[d],cur=day[j],cat=recipes[cur.id].category,o=recipes.filter(r=>allowed(r,state.plan.settings)&&r.category===cat&&r.id!==cur.id&&!day.some(y=>y&&y.id===r.id));if(!o.length)return pickRender(toast('Інших підходящих страв немає'));setSlot(d,j,o[Math.floor(Math.random()*o.length)].id);save();pickRender()}
 function pickRender(){let st=pSteps(),[d,j]=st[pk.n],pl=state.plan,day=pl.days[d],el=$('#pick'),last=pk.n==st.length-1;el.classList.add('show');
 let head=`<div class="row" style="justify-content:space-between"><button class="btn ghost" onclick="pickBack()">← Назад</button><span class="muted">${j<0?'Підтвердження дня '+(d+1):'День '+(d+1)+' · '+recipes[day[j].id].category}</span><button class="btn ghost" onclick="closePick()">✕</button></div><div class="budgetbar"><i style="width:${(pk.n+1)/st.length*100}%"></i></div>`;
-if(j>=0){let r=recipes[day[j].id];el.innerHTML=head+`<div class="pcard" id="pc"><img src="${r.img}" onerror="this.onerror=null;this.src=PH"><div><h2>${r.name}</h2><div class="muted">${r.kcal} ккал · Б ${r.p} Ж ${r.f} В ${r.c} · ${r.time} хв</div><div class="muted">≈ ${money(r.price*pl.people)} на ${pl.people} ос. · ${r.equipment}</div><div class="muted" style="margin-top:6px">← свайп: інша страва · свайп →: залишити</div></div></div><div class="grid2"><button class="btn secondary" onclick="pickOther(${d},${j})">Інша страва</button><button class="btn primary" onclick="pickKeep()">Залишити</button></div>`;bindSwipe($('#pc'),d,j)}
-else{el.innerHTML=head+`<div class="pdl"><h1 class="h1">День ${d+1}</h1>${day.map((x,jj)=>{let r=recipes[x.id];return `<div class="mealcard"><img src="${r.img}" onerror="this.onerror=null;this.src=PH"><div><strong>${r.name}</strong><small>${r.category} · ${r.kcal} ккал · ${money(r.price*pl.people)}</small><div class="mealactions"><button class="mini" onclick="pickOther(${d},${jj})">Замінити</button></div></div></div>`}).join('')}<p class="muted">Разом за день: ${money(day.reduce((a,x)=>a+recipes[x.id].price*pl.people,0))}${last?'<br>Усе меню: <b>'+money(totalPlan())+'</b> з бюджету '+money(pl.budget):''}</p></div><button class="btn primary" onclick="pickKeep()">${last?'Затвердити все меню':'Підтвердити день'}</button>`}}
+if(j>=0){let r=recipes[day[j].id];el.innerHTML=head+`<div class="pcard" id="pc"><img src="${r.img}" onerror="this.onerror=null;this.src=PH"><div><h2>${r.name}</h2><div class="muted">${r.kcal} ккал на людину${pl.people>1?' · '+r.kcal*pl.people+' ккал на '+pl.people+' осіб':''} · Б ${r.p} Ж ${r.f} В ${r.c} · ${r.time} хв</div>${(r.batch||1)>1?'<div class="muted">🍲 Готується один раз на '+Math.min(r.batch,pl.days.length-d)+' дн. — на наступні дні це залишки</div>':''}<div class="muted">≈ ${money(r.price*pl.people)} на ${pl.people} ос. · ${r.equipment}</div><div class="muted" style="margin-top:6px">← свайп: інша страва · свайп →: залишити</div></div></div><div class="grid2"><button class="btn secondary" onclick="pickOther(${d},${j})">Інша страва</button><button class="btn primary" onclick="pickKeep()">Залишити</button></div>`;bindSwipe($('#pc'),d,j)}
+else{el.innerHTML=head+`<div class="pdl"><h1 class="h1">День ${d+1}</h1>${day.map((x,jj)=>{let r=recipes[x.id];return `<div class="mealcard"><img src="${r.img}" onerror="this.onerror=null;this.src=PH"><div><strong>${r.name}</strong><small>${r.category} · ${r.kcal*pl.people} ккал${pl.people>1?' на '+pl.people+' ос.':''} · ${money(r.price*pl.people)}${x.left?' · залишки з дня '+(x.from+1):''}</small>${x.left?'':'<div class="mealactions"><button class="mini" onclick="pickOther('+d+','+jj+')">Замінити</button></div>'}</div></div>`}).join('')}<p class="muted">Разом за день: ${day.reduce((a,x)=>a+recipes[x.id].kcal,0)*pl.people} ккал на ${pl.people} ос. · ${money(day.reduce((a,x)=>a+recipes[x.id].price*pl.people,0))}${last?'<br>Усе меню: <b>'+money(totalPlan())+'</b> з бюджету '+money(pl.budget):''}</p></div><button class="btn primary" onclick="pickKeep()">${last?'Затвердити все меню':'Підтвердити день'}</button>`}}
 function bindSwipe(el,d,j){let x0=null,dx=0;el.onpointerdown=e=>{x0=e.clientX;dx=0;el.setPointerCapture(e.pointerId);el.style.transition='none'};el.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;el.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`};
 el.onpointercancel=()=>{x0=null;el.style.transform=''};el.onpointerup=()=>{if(x0===null)return;let g=dx;x0=null;el.style.transition='transform .22s';if(g>90){el.style.transform='translateX(120%) rotate(12deg)';setTimeout(pickKeep,180)}else if(g<-90){el.style.transform='translateX(-120%) rotate(-12deg)';setTimeout(()=>pickOther(d,j),180)}else el.style.transform=''}}
 init();
