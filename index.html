@@ -181,7 +181,8 @@ body{background:#eef3ee}.auth-wrap{background:transparent!important}
 @keyframes tmIn{from{opacity:0;transform:scale(.85)}}@keyframes tmRing{0%,100%{transform:rotate(0)}15%{transform:rotate(16deg)}30%{transform:rotate(-14deg)}45%{transform:rotate(9deg)}60%{transform:rotate(-6deg)}}
 @media(prefers-color-scheme:light){.tmcard{background:#fff;color:#1e2a24;box-shadow:0 24px 70px #0004}.tmx{background:rgba(0,0,0,.08)}}
 .step.flash{animation:stFlash 1.8s ease}@keyframes stFlash{0%,60%{background:rgba(143,240,212,.22)}100%{background:transparent}}
-</style></head>
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="hat" viewBox="0 0 64 56"><path d="M7 41C8 18 22 6 40 6c9 0 16 4 18 11-8-2-14 1-18 8-3 5-3 11-2 16z" fill="#d62839"/><path d="M7 41C9 31 14 22 22 17c-2 8 0 16 6 24z" fill="#a91d2c" opacity=".55"/><rect x="2" y="37" width="44" height="13" rx="6.5" fill="#fff"/><rect x="2" y="44" width="44" height="6" rx="3" fill="#dfe8e4"/><circle cx="58" cy="17" r="6.5" fill="#fff"/><circle cx="56" cy="15" r="2.4" fill="#f3f6f4"/></symbol></defs></svg>
 
 <div class="auth-wrap" id="authWrap">
@@ -346,200 +347,13 @@ body{background:#eef3ee}.auth-wrap{background:transparent!important}
 <script src="recipes.js"></script>
 <script>
 
-/* ===== MIRKA Auth (local prototype) ===== */
-const AUTH_KEY = 'mirka_auth_v1';
-let auth = { loggedIn:false, email:'', plan:'free', onboardingDone:false, promoUsed:[] };
-try { Object.assign(auth, JSON.parse(localStorage.getItem(AUTH_KEY)||'{}')); } catch(e){}
-function saveAuth(){ try{ localStorage.setItem(AUTH_KEY, JSON.stringify(auth)); }catch(e){} }
-
-let selectedPlan = 'individual';
-let onbIndex = 0;
-
-function authShow(name){
-  document.querySelectorAll('.auth-screen').forEach(s => s.classList.remove('active'));
-  const map = {
-    welcome: 'authWelcome',
-    register: 'authRegister',
-    login: 'authLogin',
-    otp: 'authOtp',
-    success: 'authSuccess',
-    onboard: 'authOnboard',
-    plans: 'authPlans'
-  };
-  const el = document.getElementById(map[name]);
-  if(el) el.classList.add('active');
-  if(name === 'otp'){
-    setTimeout(() => {
-      const first = document.querySelector('.otp-row input');
-      if(first) first.focus();
-    }, 200);
-  }
-}
-
-function authRegister(){
-  const email = (document.getElementById('regEmail').value||'').trim().toLowerCase();
-  const pass = document.getElementById('regPass').value||'';
-  if(!email || !email.includes('@')) return toast('Вкажи коректний email');
-  const pe=pwErrors(pass);if(pe.length)return toast('Пароль: '+pe.join(', '));
-  auth.email = email;
-  document.getElementById('otpEmail').textContent = email;
-  authShow('otp');
-  toast('Вхід тимчасовий: демо-версія. Справжня перевірка коду буде пізніше');
-}
-
-function authLogin(){
-  const email = (document.getElementById('loginEmail').value||'').trim().toLowerCase();
-  const pass = document.getElementById('loginPass').value||'';
-  if(!email || !email.includes('@')) return toast('Вкажи коректний email');
-  if(!pass) return toast('Введи пароль');
-  auth.email = email;
-  // For prototype: if already had account, skip OTP sometimes — but keep simple: always OTP for now
-  document.getElementById('otpEmail').textContent = email;
-  authShow('otp');
-}
-
-function authVerifyOtp(){
-  const inputs = [...document.querySelectorAll('.otp-row input')];
-  const code = inputs.map(i => i.value).join('');
-  if(code.length < 4) return toast('Введи 4 цифри');
-  // Any code accepted in prototype
-  authShow('success');
-}
-
-function onbNext(){
-  const steps = document.querySelectorAll('.onb-step');
-  const dots = document.querySelectorAll('#onbDots span');
-  if(onbIndex < steps.length - 1){
-    steps[onbIndex].classList.remove('active');
-    dots[onbIndex].classList.remove('on');
-    onbIndex++;
-    steps[onbIndex].classList.add('active');
-    dots[onbIndex].classList.add('on');
-    if(onbIndex === steps.length - 1){
-      document.getElementById('onbNext').textContent = 'Обрати план';
-    }
-  } else {
-    authShow('plans');
-  }
-}
-
-function finishOnboarding(){
-  auth.onboardingDone = true;
-  authShow('plans');
-}
-
-function selectPlan(el){
-  document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('selected'));
-  el.classList.add('selected');
-  selectedPlan = el.dataset.plan;
-}
-
-function applyPromo(){
-  const code = (document.getElementById('promoInput').value||'').trim().toUpperCase();
-  if(code === 'MIRKA29'){
-    auth.plan = 'lifetime';
-    auth.promoUsed = [...(auth.promoUsed||[]), 'MIRKA29'];
-    saveAuth();
-    toast('Промокод застосовано: lifetime Family 🎉');
-    document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('selected'));
-    // visually mark family
-    const fam = document.querySelector('.plan-card[data-plan="family"]');
-    if(fam) fam.classList.add('selected');
-    selectedPlan = 'lifetime';
-  } else if(!code){
-    toast('Введи промокод');
-  } else {
-    toast('Промокод не знайдено');
-  }
-}
-
-function confirmPlan(force){
-  if(force === 'free'){
-    auth.plan = 'free';
-  } else if(auth.plan !== 'lifetime'){
-    auth.plan = selectedPlan || 'individual';
-  }
-  auth.loggedIn = true;
-  auth.onboardingDone = true;
-  saveAuth();
-  enterApp();
-  toast(auth.plan === 'lifetime' ? 'Вітаємо в MIRKA · Lifetime' : 'Вітаємо в MIRKA');
-}
-
-function enterApp(){splash();
-  const wrap = document.getElementById('authWrap');
-  const app = document.getElementById('mainApp');
-  if(wrap) wrap.classList.add('hidden');
-  if(app) app.style.display = '';
-  // ensure init runs / glow etc.
-  if(typeof glowTo === 'function') setTimeout(() => glowTo(0, true), 50);
-}
-
-function logoutMirka(){
-  auth.loggedIn = false;
-  saveAuth();
-  location.reload();
-}
-
-function authShowFromApp(name){
-  const wrap = document.getElementById('authWrap');
-  if(wrap) wrap.classList.remove('hidden');
-  authShow(name === 'plans' ? 'plans' : name);
-}
-function renderPlanInfo(){
-  const el = document.getElementById('planInfo');
-  if(!el) return;
-  const labels = {free:'Без підписки', individual:'Individual · $2.50/міс', family:'Family · $4/міс', lifetime:'Family · Lifetime (промокод)'};
-  const email = auth.email ? `<div class="muted" style="margin-bottom:6px">${auth.email}</div>` : '';
-  el.innerHTML = email + `<b>${labels[auth.plan]||auth.plan}</b>`;
-}
-
-
-
-// Patch navigate to refresh plan info
-const _nav = navigate;
-navigate = function(id){ _nav(id); if(id==='profile') renderPlanInfo(); };
-
-
-// OTP input behaviour
-document.addEventListener('input', e => {
-  if(!e.target.matches('.otp-row input')) return;
-  const inputs = [...document.querySelectorAll('.otp-row input')];
-  const idx = +e.target.dataset.otp;
-  if(e.target.value && idx < 3) inputs[idx+1].focus();
-  if(inputs.every(i => i.value)) setTimeout(authVerifyOtp, 180);
-});
-document.addEventListener('keydown', e => {
-  if(!e.target.matches('.otp-row input')) return;
-  if(e.key === 'Backspace' && !e.target.value){
-    const idx = +e.target.dataset.otp;
-    if(idx > 0){
-      const inputs = [...document.querySelectorAll('.otp-row input')];
-      inputs[idx-1].focus();
-    }
-  }
-});
-
-// Boot: show auth or app
-(function bootAuth(){
-  if(auth.loggedIn && auth.onboardingDone){
-    enterApp();
-  } else {
-    // show welcome
-    const wrap = document.getElementById('authWrap');
-    if(wrap) wrap.classList.remove('hidden');
-    const app = document.getElementById('mainApp');
-    if(app) app.style.display = 'none';
-  }
-})();
-
-
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const SUPABASE_URL = 'https://kkoinifjcuttxftaoxbq.supabase.co/rest/v1/';
+const SUPABASE_ANON_KEY = 'sb_publishable_Y81_0mbrABe0iFg15MRk1w_nTcY04mU';
 const storeKey='mirka_v1';
 let state={plan:null,shopping:[],pantry:[],equipment:['Газова плитка'],favorites:[],hidden:[],allergens:[],customAllergens:[],avoid:[],macros:null,customItems:[]};
 try{Object.assign(state,JSON.parse(localStorage.getItem(storeKey)||'{}'))}catch(e){}
 if(state.dataVer!==3){state.plan=null;state.shopping=[];state.favorites=[];state.hidden=[];state.cooked=[];state.dataVer=3}
-function save(){try{localStorage.setItem(storeKey,JSON.stringify(state))}catch(e){}}
+function save(){try{localStorage.setItem(storeKey,JSON.stringify(state))}catch(e){}if(typeof syncToSupabase==='function')syncToSupabase()}
 const PH="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 70'%3E%3Crect width='100' height='70' fill='%23e7ece3'/%3E%3Ctext x='50' y='46' font-size='30' text-anchor='middle'%3E🍽%3C/text%3E%3C/svg%3E";
 function toast(s){let e=$('#toast');e.textContent=s;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200)}
 function navigate(id){$$('.page').forEach(x=>x.classList.toggle('active',x.id===id));$$('.tab').forEach(x=>x.classList.toggle('active',x.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});let pg=$('#'+id);pg.classList.remove('enter');void pg.offsetWidth;pg.classList.add('enter');glowTo($$('.tab').findIndex(x=>x.dataset.page===id));if(id==='profile')renderToday();if(id==='shopping')renderShopping();if(id==='pantry')renderPantry();if(id==='recipes'&&(!recipesRendered||recipesDirty))renderRecipes()}
