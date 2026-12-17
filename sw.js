@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'mirka-v6';
+const CACHE_VERSION = 'mirka-v7';
 const APP_SHELL = ['./', './index.html', './manifest.json', './logo-mark.png', './logo-full.png', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './recipes.js', './logo-text.png', './shop-local.jpg', './shop-bazaar.jpg'];
 
 self.addEventListener('install', event => {
