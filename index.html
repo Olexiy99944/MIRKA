@@ -419,13 +419,16 @@ async function authRegister(){
   if(pe.length) return toast('Пароль: ' + pe.join(', '));
   if (!sb) return toast('Не вдалося підключитися до Supabase');
 
-  const { error } = await sb.auth.signUp({ email, password: pass });
+  const { data, error } = await sb.auth.signUp({ email, password: pass });
   if (error) return toast('Помилка: ' + error.message);
 
   auth.email = email;
-  document.getElementById('otpEmail').textContent = email;
-  authShow('otp');
-  toast('Код підтвердження надіслано на email!');
+  auth.loggedIn = true;
+  await syncToSupabase();
+  saveAuth();
+  authShow('success');
+  toast('Реєстрація успішна!');
+
 }
 
 async function authLogin(){
